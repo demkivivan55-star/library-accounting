@@ -1,10 +1,11 @@
-// Цитата дня завантажується через мережу або з резервного списку
+// Українські цитати зберігаються локально й доступні без інтернету
 window.QuoteApp = {
   canvas:null,
   context:null,
   particles:[],
   pointer:{x:-1000,y:-1000,active:false},
   animationId:null,
+  lastQuoteIndex:-1,
 
   localQuotes:[
     {quote:"Книга — це дзеркало, яке лише показує тому, що дивиться в нього.",author:"Вольтер"},
@@ -131,20 +132,13 @@ window.QuoteApp = {
     this.pointer.active=true;
   },
 
-  async load(){
-    document.getElementById("quote-text").textContent="Завантаження…";
-    document.getElementById("quote-author").textContent="";
-    this.drawQuote("Завантаження…");
-    try{
-      const response=await fetch("https://dummyjson.com/quotes/random");
-      if(!response.ok)throw new Error("Помилка мережі");
-      const data=await response.json();
-      document.getElementById("quote-text").textContent=data.quote;
-      document.getElementById("quote-author").textContent=data.author;
-      this.drawQuote(data.quote);
-    }catch(error){
-      this.showLocal(Math.floor(Math.random()*this.localQuotes.length));
+  load(){
+    let index=Math.floor(Math.random()*this.localQuotes.length);
+    if(this.localQuotes.length>1&&index===this.lastQuoteIndex){
+      index=(index+1+Math.floor(Math.random()*(this.localQuotes.length-1)))%this.localQuotes.length;
     }
+    this.lastQuoteIndex=index;
+    this.showLocal(index);
   },
 
   init(){
