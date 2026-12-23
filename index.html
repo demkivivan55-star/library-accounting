@@ -12,7 +12,8 @@
   <button id="games-back" class="btn games-back hidden" type="button">Повернутися до роботи</button>
   <main class="container">
     <section id="quote-box" class="quote-box" aria-live="polite">
-      <p id="quote-text">Завантаження…</p>
+      <p id="quote-text" class="sr-only">Завантаження…</p>
+      <canvas id="quote-canvas" role="img" aria-label="Цитата дня"></canvas>
       <p id="quote-author"></p>
       <button id="quote-next" class="btn btn-secondary" type="button">Інша цитата</button>
     </section>
