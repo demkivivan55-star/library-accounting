@@ -1,0 +1,51 @@
+:root {
+  --primary:#315a8a; --primary-dark:#244768; --accent:#d8a84e;
+  --bg:#f3f6fa; --text:#263241; --border:#d7dee7; --danger:#b83b3b;
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:var(--bg); font-family:Arial,Helvetica,sans-serif; line-height:1.45; }
+.topbar { background:var(--primary); color:#fff; padding:14px 24px; }
+.topbar h1 { margin:0; font-size:26px; }
+.container { width:min(1100px,94%); margin:18px auto 40px; }
+.nav-tabs { display:flex; gap:8px; padding:10px 3%; background:#fff; border-bottom:1px solid var(--border); overflow-x:auto; }
+.nav-btn { border:0; border-radius:6px; background:transparent; color:var(--text); padding:9px 16px; cursor:pointer; white-space:nowrap; }
+.nav-btn.active { background:var(--primary); color:#fff; }
+.games-back { display:block; margin:12px 3%; }
+.hidden { display:none !important; }
+.quote-box { background:#fff; border-left:5px solid var(--accent); border-radius:8px; padding:14px 18px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+.quote-box p { margin:4px 0; } #quote-author { color:#68768a; font-style:italic; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+.toolbar input,.toolbar select,.form-field input,.form-field select { min-height:38px; border:1px solid var(--border); border-radius:5px; padding:8px 10px; background:#fff; color:var(--text); }
+.toolbar input { flex:1 1 220px; }
+.btn { border:0; border-radius:5px; background:var(--primary); color:#fff; padding:9px 13px; cursor:pointer; }
+.btn:hover { background:var(--primary-dark); } .btn-secondary { background:#6b7787; } .btn-danger { background:var(--danger); }
+.table-wrap { overflow-x:auto; background:#fff; border-radius:8px; }
+table { width:100%; border-collapse:collapse; min-width:650px; }
+th,td { border-bottom:1px solid var(--border); padding:10px; text-align:left; } th { background:#eaf0f6; }
+.actions { display:flex; gap:6px; white-space:nowrap; }
+.modal { position:fixed; inset:0; z-index:100; background:rgba(20,31,45,.55); display:grid; place-items:center; padding:16px; }
+.modal-card { width:min(520px,100%); max-height:90vh; overflow-y:auto; background:#fff; border-radius:9px; padding:18px; }
+.form-field { margin-bottom:12px; } .form-field label { display:block; margin-bottom:5px; font-weight:bold; }
+.form-field input,.form-field select { width:100%; }
+.field-error { min-height:18px; color:var(--danger); font-size:13px; margin-top:3px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+.chart-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.chart-card { background:#fff; border-radius:8px; padding:14px; } .chart-card.full { grid-column:1/-1; }
+.chart-box { position:relative; height:320px; } .empty-chart { height:320px; display:grid; place-items:center; color:#6b7787; }
+.top-list { padding-left:24px; }
+.games-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.game-card { background:#fff; border-radius:8px; padding:18px; box-shadow:0 2px 8px rgba(0,0,0,.05); } .game-card h3 { margin-top:0; }
+.game-area { background:#fff; border-radius:8px; padding:18px; }
+.game-actions { display:flex; gap:8px; margin-bottom:14px; }
+.memory-board { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:520px; }
+.memory-card { aspect-ratio:1; border:0; border-radius:8px; background:var(--primary); color:transparent; font-size:clamp(20px,5vw,36px); cursor:pointer; }
+.memory-card.open,.memory-card.matched { background:#fff0c7; color:var(--text); }
+.quiz-options { display:grid; gap:8px; max-width:600px; } .quiz-option { text-align:left; background:#edf2f7; color:var(--text); }
+.quiz-feedback { min-height:24px; font-weight:bold; }
+.guess-word { letter-spacing:8px; font-size:28px; overflow-wrap:anywhere; }
+.guess-form { display:flex; gap:8px; margin-top:12px; } .guess-form input { min-width:0; width:70px; text-transform:uppercase; text-align:center; }
+@media (max-width:760px) {
+  .chart-grid,.games-grid { grid-template-columns:1fr; } .chart-card.full { grid-column:auto; }
+  .nav-tabs { padding-inline:10px; } .topbar { padding-inline:12px; } .container { width:94%; }
+  .memory-board { gap:5px; } .guess-form { flex-wrap:wrap; }
+}

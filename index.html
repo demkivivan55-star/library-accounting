@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт бібліотекаря</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"><h1>Бібліотека</h1></header>
+  <nav id="main-nav" class="nav-tabs" aria-label="Розділи сайту"></nav>
+  <button id="games-back" class="btn games-back hidden" type="button">Повернутися до роботи</button>
+  <main class="container">
+    <section id="quote-box" class="quote-box" aria-live="polite">
+      <p id="quote-text">Завантаження…</p>
+      <p id="quote-author"></p>
+      <button id="quote-next" class="btn btn-secondary" type="button">Інша цитата</button>
+    </section>
+    <section id="tab-books" class="tab-content"></section>
+    <section id="tab-visitors" class="tab-content hidden"></section>
+    <section id="tab-cards" class="tab-content hidden"></section>
+    <section id="tab-statistics" class="tab-content hidden"></section>
+    <section id="tab-games" class="tab-content hidden"></section>
+  </main>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/visitors.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
